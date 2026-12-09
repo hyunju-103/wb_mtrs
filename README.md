@@ -72,3 +72,7 @@ The reported Community Cloud error is generic; the live logs and repository were
 Upload all ZIP contents to the repository root (including `frontend/index.html` and `.streamlit/config.toml`), with `app.py` as the entry point. From the Community Cloud workspace open the app menu → Reboot. If the generic error remains, open Manage app / Cloud logs and capture the first error or traceback. Do not delete the app solely to troubleshoot this error. Save any current assessment as JSON before rebooting.
 
 Local syntax and backend tests can be run with `python -m py_compile app.py backend.py assessment.py mtrs_framework.py` and `python -m unittest discover -s tests -v`. Live Streamlit is not available in this build environment.
+
+
+## v9 scroll fix
+The host iframe fills the viewport (`100dvh` with `100vh` fallback). The dashboard has a real internal overflow-y scroll region with its own visible scrollbar, independent of the outer iframe scrolling attribute. Navigation resets the internal scroll position. No document-height resize loops or changes to the assessment engine. Replace both app.py and frontend/index.html together.

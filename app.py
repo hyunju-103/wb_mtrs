@@ -1,4 +1,4 @@
-"""Streamlit host: MTRS dashboard v8, with startup diagnostics."""
+"""Streamlit host: MTRS dashboard v9, with an independent scroll surface."""
 from pathlib import Path
 import importlib.util
 import json
@@ -19,7 +19,7 @@ required = ("frontend/index.html", "backend.py", "assessment.py", "mtrs_framewor
 missing = [name for name in required if not (ROOT / name).is_file()]
 if missing:
     logger.error("Incomplete MTRS deployment: %s", missing)
-    st.error("Incomplete MTRS deployment. Upload the entire v8 ZIP contents to the repository root, including subfolders.")
+    st.error("Incomplete MTRS deployment. Upload the entire v9 ZIP contents to the repository root, including subfolders.")
     st.code("\n".join(missing), language="text")
     st.stop()
 
@@ -37,7 +37,7 @@ st.markdown('''<style>
 .block-container,[data-testid="stMainBlockContainer"]{max-width:none!important;width:100%!important;padding:0!important;}
 [data-testid="stMain"]{overflow-y:auto!important;overflow-x:hidden!important;min-height:0!important;}
 [data-testid="stVerticalBlock"]{gap:0!important;}
-[data-testid="stCustomComponentV1"] iframe, iframe[title$=".mtrs_dashboard"], iframe[title="mtrs_dashboard"]{width:100%!important;display:block;border:0!important;}
+[data-testid="stCustomComponentV1"] iframe, iframe[title$=".mtrs_dashboard"], iframe[title="mtrs_dashboard"]{width:100%!important;height:100vh!important;height:100dvh!important;display:block;border:0!important;}
 </style>''', unsafe_allow_html=True)
 
 for key, value in (("reply", {}), ("last_request", None), ("approved", None)):
