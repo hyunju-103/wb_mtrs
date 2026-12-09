@@ -46,7 +46,7 @@ const navLabels={'Profile':'Country profile','Questionnaire':'Questionnaire','Ev
 const lastPages={};
 function groupFor(p){return navGroups.find(g=>g.pages.includes(p))||navGroups[0]}
 function selectView(v){let g=navGroups.find(g=>g.name===v);if(g)go(lastPages[v]||g.pages[0])}
-function go(p){page=p;view=p==='Home'?'Home':policies.includes(p)?'Policy View':'Analyst View';lastPages[groupFor(p).name]=p;render();window.scrollTo({top:0,behavior:'instant'});if(embedded){document.querySelector('.band').scrollIntoView({block:'start',behavior:'instant'})}}
+function go(p){page=p;view=p==='Home'?'Home':policies.includes(p)?'Policy View':'Analyst View';lastPages[groupFor(p).name]=p;render();window.scrollTo({top:0,behavior:'instant'});}
 function gotoAnalyst(p){go(p)}
 function nav(){let group=groupFor(page);$('viewSwitch').innerHTML=navGroups.map((g,i)=>`<button class="${g.name===group.name?'active':''}" onclick="selectView('${g.name}')" aria-current="${g.name===group.name?'page':'false'}"><span class="navicon">${['⌂','▤','✓','▥'][i]}</span>${g.name}</button>`).join('');$('subnav').hidden=group.name==='Home';$('mainnav').innerHTML=group.pages.filter(p=>p!=='Home').map(p=>`<button class="${p===page?'active':''}" onclick="go('${p}')" aria-current="${p===page?'page':'false'}">${navLabels[p]||p}</button>`).join('');$('meta').innerHTML=`<b>${esc(D.profile.country||'New country assessment')}</b> &nbsp;·&nbsp; ${esc(D.profile.date||'Date not set')} &nbsp;·&nbsp; ${D.decision.approved?'Finalized by assessor':'Draft'}${D.profile.demo?' · Fictional example':''}`}
 function resumeAssessment(){if(!D.profile.country){go('Profile');return}let i=all.findIndex(q=>!answered('client',q.id));if(i>=0){pos.client=i;go('Questionnaire');return}i=all.findIndex(q=>!answered('review',q.id));if(i>=0){pos.review=i;go('Evidence review');return}i=SOURCE.areas.findIndex(a=>!D.areas[a[0]]?.status||D.areas[a[0]].status==='Not assessed');if(i>=0){areaPos=i;go('Consolidate');return}go(D.decision.approved?'Overview':'Decision & actions')}
@@ -88,7 +88,7 @@ function exportPage(){return head('Assessment record','Save and resume your work
 function render(){nav();$('content').innerHTML=page==='Home'?home():view==='Policy View'?page==='Overview'?overview():page==='Priority actions'?actions():evidence():page==='Profile'?profile():page==='Questionnaire'?wizard(false):page==='Evidence review'?wizard(true):page==='Consolidate'?consolidate():page==='Decision & actions'?decision():page==='Diagnostic scores'?diagnostic():exportPage();updateProgress()}
 let diagResult=null,qualityResult=null,diagTab='Results',diagDim=SOURCE.dimensions[0].id,pending=null;
 function post(type,other={}){window.parent.postMessage({isStreamlitMessage:true,type,...other},'*')}
-function requestBackend(action,data=D){if(!embedded){alert('This function requires the deployed Streamlit app.');return}if(pending){alert('A request is already running.');return}const id=Date.now().toString(36)+'-'+Math.random().toString(36).slice(2);pending=id;post('streamlit:setComponentValue',{value:{id,action,data},dataType:'json'});document.getElementById('requestStatus').textContent='Processing…'}
+function requestBackend(action,data=D){if(!embedded){alert('This function requires the deployed Streamlit app.');return}if(pending){alert('A request is already running.');return}const id=Date.now().toString(36)+'-'+Math.random().toString(36).slice(2);pending=id;post('streamlit:setComponentValue',{value:{id,action,data},dataType:'json'});document.getElementById('requestStatus').textContent='Processing…';setTimeout(()=>{if(pending===id){$('requestStatus').textContent='Server response not received. Save JSON before refreshing; check app logs.'}},20000)}
 function finalizeDecision(){if(confirm('Confirm that you are the assessor and wish to finalize this decision record?'))requestBackend('finalize')}
 function reopenDecision(){requestBackend('reopen')}
 function importJSON(el){const f=el.files[0];if(!f)return;if(f.size>5000000){alert('File exceeds 5 MB.');return}f.text().then(t=>{const raw=JSON.parse(t);if(confirm('Replace your current assessment?'))requestBackend('import',raw)}).catch(()=>alert('Invalid JSON file.'));el.value=''}
@@ -106,13 +106,11 @@ window.addEventListener('message',event=>{if(event.source!==window.parent||event
 if(embedded){
  document.documentElement.classList.add('embedded');
  post('streamlit:componentReady',{apiVersion:1});
- let lastHeight=0,framePending=false;
- function syncFrameHeight(){framePending=false;const height=Math.ceil(document.body.getBoundingClientRect().height)+4;if(height!==lastHeight&&height>0){lastHeight=height;post('streamlit:setFrameHeight',{height})}}
- function scheduleFrame(){if(!framePending){framePending=true;requestAnimationFrame(syncFrameHeight)}}
- new ResizeObserver(scheduleFrame).observe(document.body);
- window.addEventListener('resize',scheduleFrame);
- document.fonts?.ready.then(scheduleFrame);
- scheduleFrame();
+ // A bounded frame avoids repeated host/iframe height feedback. Native
+ // scrolling stays enabled in the iframe, including on smaller viewports.
+ const frameHeight=880;
+ post('streamlit:setFrameHeight',{height:frameHeight});
+
 }
 
 render();

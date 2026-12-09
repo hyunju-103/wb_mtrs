@@ -1,11 +1,11 @@
 import io
-import pandas as pd
 import assessment as A
 import mtrs_framework as F
 def safe_cell(x):
  return "'"+x if isinstance(x,str) and x.lstrip().startswith(('=','+','-','@')) else x
 
 def exports(D):
+ import pandas as pd
  P=D['profile']; DEC=D['decision']; DIAG=D['diagnostic']
  r=[]
  for s in A.SECTIONS:

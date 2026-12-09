@@ -64,3 +64,11 @@ The masthead contains only the title and subtitle. New assessment and Load examp
 ## v7 — Native scrolling in HTML previews
 
 The v6 iframe test only simulated a host that honors Streamlit height messages. A fixed-height preview iframe does not honor those messages; v6 incorrectly disabled its own scrollbar. v7 never hides native vertical scrolling, and `preview.html` explicitly disables the Streamlit bridge even inside a third-party iframe. The deployed frontend retains automatic height reporting; its native scrollbar is not suppressed. HTML and Streamlit share the same design, with a single build flag to distinguish their hosting modes. Update `frontend/index.html` (or replace the entire package). Preview mode uses fictional data and supports JSON export, while Python backend operations require Streamlit.
+
+## v8 — deployment recovery and bounded scrolling
+
+The reported Community Cloud error is generic; the live logs and repository were unavailable. This release is a defensive repair, not a confirmed root-cause diagnosis. The host validates all required files before registering its component, keeps startup failures visible and logged, and imports the backend only when needed. Excel dependencies load only for Excel exports. The dashboard retains the v7 design and assessment engine. The deployed iframe sends a single bounded 880px frame height and uses native vertical scrolling inside it; the outer host also permits scrolling for smaller windows. This intentionally replaces the v6/v7 continuous auto-resize mechanism.
+
+Upload all ZIP contents to the repository root (including `frontend/index.html` and `.streamlit/config.toml`), with `app.py` as the entry point. From the Community Cloud workspace open the app menu → Reboot. If the generic error remains, open Manage app / Cloud logs and capture the first error or traceback. Do not delete the app solely to troubleshoot this error. Save any current assessment as JSON before rebooting.
+
+Local syntax and backend tests can be run with `python -m py_compile app.py backend.py assessment.py mtrs_framework.py` and `python -m unittest discover -s tests -v`. Live Streamlit is not available in this build environment.
