@@ -1,0 +1,218 @@
+[
+  {
+    "id": 1,
+    "name": "Country Context",
+    "questions": [
+      {
+        "id": "Q1.1",
+        "text": "What are the main country characteristics? Is the country fragile, low-capacity, a small state, or dependent on natural resources?"
+      },
+      {
+        "id": "Q1.2",
+        "text": "Is the country facing acute conditions that could make the launch of a broad MTRS unrealistic, such as conflict, a serious economic or fiscal crisis, major institutional restructuring, elections, or changes in government?"
+      },
+      {
+        "id": "Q1.3",
+        "text": "Are existing reform programs, partner-supported programs, or fiscal planning processes likely to affect the timing or scope of the MTRS?"
+      },
+      {
+        "id": "Q1.4",
+        "text": "What existing reforms process could provide the foundation for the MTRS development? separately or using a more focused revenue reform program?"
+      }
+    ]
+  },
+  {
+    "id": 2,
+    "name": "Political Commitment and Whole-of-Government Support",
+    "questions": [
+      {
+        "id": "Q2.1",
+        "text": "Does the Minister of Finance/ Prime Minister/  have formally or publicly supported an MTRS or a coordinated medium-term revenue reform agenda? Indicate the evidence of support, such as a government decision, policy statement, official mandate, or allocation of staff or resources."
+      },
+      {
+        "id": "Q2.2",
+        "text": "Are there existing government mechanisms for coordinating revenue policy and administration reforms across relevant ministries and agencies? If yes, please briefly describe them."
+      },
+      {
+        "id": "Q2.3",
+        "text": "In the past three years, has the government taken concrete steps toward an MTRS or broader revenue reform agenda, such as a cabinet decision, working group, diagnostic, concept note, request for support, or budget allocation? If yes, please describe."
+      },
+      {
+        "id": "Q2.4",
+        "text": "Has the government previously undertaken major cross-government reforms requiring sustained political and institutional support? If yes, please provide examples and briefly describe the experience."
+      }
+    ]
+  },
+  {
+    "id": 3,
+    "name": "Experience with Major Tax Reform",
+    "questions": [
+      {
+        "id": "Q3.1",
+        "text": "Please list the major tax reforms undertaken during the past five years. Include tax policy, tax and customs administration, digitalization, non-tax revenue, and subnational revenue where relevant. For each reform, indicate the period, lead institution, adoption status, implementation status, main result, and available evidence. Which reforms were sustained and achieved their intended results? Distinguish between formal adoption, implementation, sustainability, and results achieved.Add available evidence (e.g., revenue impact, improved compliance, reduced taxpayer burden, greater equity, or improved administrative performance)."
+      },
+      {
+        "id": "Q3.2",
+        "text": "What key lessons from these reforms have been incorporated into subsequent reform programs or government processes?"
+      }
+    ]
+  },
+  {
+    "id": 4,
+    "name": "Capacity to Absorb Significant Reform",
+    "questions": [
+      {
+        "id": "Q4.1",
+        "text": "Can the government designate a core MTRS team with a named chair, representation from the main institutions, clear responsibilities, and sufficient staff time? If not, what would be needed?"
+      }
+    ]
+  },
+  {
+    "id": 5,
+    "name": "Experience with Medium-Term Planning",
+    "questions": [
+      {
+        "id": "Q5.1",
+        "text": "Does the country have experience with medium-term fiscal, budget, expenditure, revenue, or development planning frameworks? If yes, please identify the main frameworks and their period of application."
+      },
+      {
+        "id": "Q5.2",
+        "text": "How have these medium-term planning frameworks been used in practice? Please provide examples of significant plans that were implemented."
+      },
+      {
+        "id": "Q5.3",
+        "text": "What lessons from the country's experience with medium-term planning would be relevant to developing an MTRS?"
+      }
+    ]
+  },
+  {
+    "id": 6,
+    "name": "Existing Revenue Reform Strategies and Diagnostics",
+    "questions": [
+      {
+        "id": "Q6.1",
+        "text": "List the main revenue reform strategies, programs, or initiatives currently being implemented or developed. For each, indicate the scope, lead institution, approval status, period, current implementation status, government ownership, and available evidence."
+      },
+      {
+        "id": "Q6.2",
+        "text": "What major revenue-related diagnostics or assessments have been undertaken during the past five years (e.g., tax policy reviews, tax gap analysis, TADAT, tax expenditure reviews, compliance risk management assessments)? Please identify the main ones."
+      },
+      {
+        "id": "Q6.3",
+        "text": "Has the government recently reviewed and prioritized its existing revenue reform strategies and initiatives? If yes, describe the process and main decisions."
+      }
+    ]
+  },
+  {
+    "id": 7,
+    "name": "External and Timing Factors",
+    "questions": [
+      {
+        "id": "Q7.1",
+        "text": "What major development-partner programs or other externally supported initiatives are currently planned or underway that are relevant to revenue reform?"
+      }
+    ]
+  },
+  {
+    "id": 8,
+    "name": "Reform Management",
+    "questions": [
+      {
+        "id": "Q8.1",
+        "text": "Assess current capacity in tax policy, tax and customs administration, revenue forecasting, legal drafting, data and analytics, ICT, project management, and monitoring and evaluation. Use the following scale: adequate;limited; unknown. Indicate whether each capacity is available within government or mainly provided externally."
+      },
+      {
+        "id": "Q8.2",
+        "text": "What significant skills or capacity gaps have affected the implementation of previous major revenue reforms?"
+      },
+      {
+        "id": "Q8.3",
+        "text": "Are there areas where development-partner technical assistance or other external support would be particularly important to address capacity constraints?"
+      }
+    ]
+  },
+  {
+    "id": 9,
+    "name": "Data and Analytical Capacity",
+    "questions": [
+      {
+        "id": "Q9.1",
+        "text": "To what extent is reliable, timely, and accessible data available to support MTRS development, including tax policy analysis, revenue forecasting, and tax administration analysis? Please identify any significant data limitations or constraints on accessing or using relevant data, including data held by other government institutions."
+      },
+      {
+        "id": "Q9.2",
+        "text": "What analytical capabilities are currently available within government to support revenue reform, including tax policy analysis, revenue forecasting, data analysis, and assessment of reform impacts?"
+      },
+      {
+        "id": "Q9.3",
+        "text": "Please provide examples of how data and analysis have been used to inform recent revenue policy or administration decisions."
+      }
+    ]
+  },
+  {
+    "id": 10,
+    "name": "Legal and Institutional Framework",
+    "questions": [
+      {
+        "id": "Q10.1",
+        "text": "Are existing legal mandates, institutional responsibilities, and inter-agency arrangements sufficient to develop and implement a coordinated revenue strategy? Identify the main gaps and what would need to be addressed before or during the MTRS process."
+      },
+      {
+        "id": "Q10.2",
+        "text": "Have previous revenue reforms been delayed, constrained, or significantly affected by legal, constitutional, institutional, or judicial issues? If yes, please briefly describe the main issues."
+      },
+      {
+        "id": "Q10.3",
+        "text": "How predictable and effective is the process for developing, approving, and implementing tax legislation?"
+      }
+    ]
+  },
+  {
+    "id": 11,
+    "name": "Stakeholder Engagement and Communication",
+    "questions": [
+      {
+        "id": "Q11.1",
+        "text": "What mechanisms are currently available for consulting with key stakeholders on tax and revenue reforms, including taxpayers, businesses, civil society, and other relevant groups?"
+      },
+      {
+        "id": "Q11.2",
+        "text": "What capacity does the government have to communicate revenue reform objectives, proposals, and expected impacts, including potentially significant distributional impacts, to stakeholders and the broader public?"
+      },
+      {
+        "id": "Q11.3",
+        "text": "Please provide an example of a recent major revenue reform where stakeholder consultation was undertaken. How, if at all, did stakeholder input influence the reform?"
+      },
+      {
+        "id": "Q11.4",
+        "text": "Have major revenue reforms encountered significant political, public, or stakeholder resistance? If so, how was this managed, and what lessons were learned?"
+      }
+    ]
+  },
+  {
+    "id": 12,
+    "name": "Monitoring, Evaluation, and Learning",
+    "questions": [
+      {
+        "id": "Q12.1",
+        "text": "What systems or processes are currently used by the government to monitor major reform programs and assess their progress?"
+      },
+      {
+        "id": "Q12.2",
+        "text": "Are there established government functions or institutions responsible for monitoring and evaluating reform programs?"
+      },
+      {
+        "id": "Q12.3",
+        "text": "Please provide an example of a recent major reform program that included clear objectives, indicators, or targets and was monitored during implementation."
+      },
+      {
+        "id": "Q12.4",
+        "text": "Please provide examples, if any, where the government adjusted a reform program based on implementation experience, monitoring, or evaluation findings."
+      },
+      {
+        "id": "Q12.5",
+        "text": "Are there any significant limitations in the government's ability to monitor, evaluate, or learn from major reform programs?"
+      }
+    ]
+  }
+]
