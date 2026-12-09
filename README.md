@@ -60,3 +60,7 @@ The assessment engine and source syntax were checked in the build environment. S
 ## v6 layout and scrolling
 
 The masthead contains only the title and subtitle. New assessment and Load example are in Home; JSON save/import and Excel export are in Assessment Report → Download & import. The host header/toolbar is hidden where Streamlit permits; platform-managed overlays may vary. The iframe reports its content height using ResizeObserver instead of a fixed viewport height. Streamlit owns vertical scrolling. Standalone HTML uses native document scrolling. Update both `app.py` and `frontend/index.html` together.
+
+## v7 — Native scrolling in HTML previews
+
+The v6 iframe test only simulated a host that honors Streamlit height messages. A fixed-height preview iframe does not honor those messages; v6 incorrectly disabled its own scrollbar. v7 never hides native vertical scrolling, and `preview.html` explicitly disables the Streamlit bridge even inside a third-party iframe. The deployed frontend retains automatic height reporting; its native scrollbar is not suppressed. HTML and Streamlit share the same design, with a single build flag to distinguish their hosting modes. Update `frontend/index.html` (or replace the entire package). Preview mode uses fictional data and supports JSON export, while Python backend operations require Streamlit.
