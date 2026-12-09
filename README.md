@@ -42,3 +42,12 @@ python -m py_compile app.py assessment.py mtrs_framework.py
 ```
 
 The assessment engine and source syntax were checked in the build environment. Streamlit itself could not be installed there because network access to the package index was unavailable, so browser rendering and live Streamlit interactions require validation after installing dependencies. Recommended smoke test: load demo, edit a questionnaire response, switch views, save and re-import JSON, save a register row, download Excel, and verify that an empty diagnostic does not produce a recommendation.
+
+## v2 — SOE-style interface
+
+- Navy title band (#002244), blue active navigation (#009FDA / #0071BC), semantic green/amber/red status colors, and full-width section descriptions.
+- Policy and Analyst views switch at the top; the sidebar is collapsed by default (expand it for save/import and fictional demo/reset).
+- Government questionnaire and evidence review now display one question at a time. Twelve section buttons and question buttons allow direct navigation; Previous / Next also cross section boundaries. Section counts show entries, not readiness. Answers are retained in the active session; register tables must be saved explicitly.
+- Eight decision areas have direct navigation and sequential buttons. The original evidence-based decision logic and numeric diagnostic remain separate and unchanged.
+- The standalone HTML preview is for design testing, with editable qualitative forms and JSON export. Full numeric analysis, finalization, Excel export and JSON import are in the Streamlit app.
+- Verification: nine assessment-engine unit tests passed; Python source compiles. Chromium preview navigation, response retention, decision-to-policy propagation, and mobile-width layout checks passed. Streamlit itself was not installed in the build environment, so deployed browser rendering remains unverified. Some native Streamlit controls differ from the HTML preview.

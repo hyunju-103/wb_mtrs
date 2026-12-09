@@ -10,31 +10,61 @@ import streamlit as st
 import assessment as A
 import mtrs_framework as F
 
-st.set_page_config(page_title='MTRS Readiness | Country Assessment', page_icon='📊', layout='wide')
-NAVY='#123353'; BLUE='#17678A'; MUTED='#63788D'; GREEN='#18734D'; AMBER='#A15C00'; RED='#B33D3D'; GREY='#768596'
+st.set_page_config(page_title='MTRS Readiness | Country Assessment', page_icon='📊', layout='wide', initial_sidebar_state='collapsed')
+NAVY='#002244'; BLUE='#0071BC'; MUTED='#4C5A68'; GREEN='#00796B'; AMBER='#8A5D00'; RED='#B12F2F'; GREY='#76828F'
 COLORS={'Strength':GREEN,'Manageable gap':AMBER,'Launch constraint':RED,'Unresolved':GREY,'Not assessed':GREY,'Comprehensive MTRS':GREEN,'Phased MTRS':AMBER,'Focused entry point / preparatory work':RED,'Not decided':GREY}
 st.markdown('''<style>
-.block-container {max-width: 1450px; padding-top: 2rem; padding-bottom: 3rem;}
-[data-testid="stSidebar"] {background:#F3F6FA; border-right:1px solid #DCE4EC;}
-[data-testid="stSidebar"] .block-container {padding-top:1.2rem;}
-h1,h2,h3 {color:#123353; letter-spacing:-.025em;}
-[data-testid="stMetric"] {background:#fff;border:1px solid #DCE4EC;padding:16px;border-radius:10px;min-height:108px;}
-[data-testid="stMetricValue"] {color:#123353;font-weight:650;}
-[data-testid="stMetricLabel"] {color:#526B81;}
-[data-testid="stTabs"] button {font-weight:600;}
-.section-kicker {font-size:.72rem;font-weight:750;letter-spacing:.13em;color:#52718C;text-transform:uppercase;margin-bottom:4px;}
-.hero {border-left:4px solid #17678A;padding:4px 0 4px 16px;margin:8px 0 20px;}
-.hero h2 {font-size:1.65rem;margin:0 0 6px;}
-.hero p {color:#536A80;margin:0;line-height:1.55;font-size:.94rem;}
-.decision-card {border:1px solid #DCE4EC;border-top:4px solid var(--accent);border-radius:10px;padding:18px 20px;min-height:158px;background:white;}
-.decision-card .k {font-size:.74rem;letter-spacing:.09em;text-transform:uppercase;color:#63788D;font-weight:700;}
-.decision-card .v {font-weight:750;color:#123353;font-size:1.43rem;line-height:1.22;margin:9px 0;}
-.decision-card .d {font-size:.86rem;color:#536A80;line-height:1.45;}
-.area-row {border-bottom:1px solid #E3E9EF;padding:10px 0;display:flex;justify-content:space-between;gap:12px;align-items:center;}
-.area-row span:first-child {font-weight:600;color:#123353;font-size:.88rem;}
-.area-row span:last-child {font-size:.79rem;font-weight:700;white-space:nowrap;}
-[data-testid="stExpander"] {border-color:#DCE4EC;border-radius:8px;}
-@media(max-width:640px){.block-container{padding-left:1rem;padding-right:1rem}.decision-card{min-height:0}.area-row{flex-wrap:wrap}}
+@import url('https://fonts.googleapis.com/css2?family=Open+Sans:wght@400;600;700&display=swap');
+html,body,[data-testid="stAppViewContainer"] {font-family:"Open Sans","Segoe UI",sans-serif;color:#1c2530;}
+.block-container {max-width:1280px;padding-top:3.4rem;padding-bottom:3rem;}
+[data-testid="stSidebar"] {background:#f5f7fa;border-right:1px solid #e1e6ec;}
+h1,h2,h3 {color:#002244;letter-spacing:-.015em;}
+[data-testid="stMarkdownContainer"] p {line-height:1.55;}
+.st-key-titleband {background:#002244;padding:16px 22px 14px;border-radius:4px;}
+.st-key-titleband [data-testid="stHorizontalBlock"] {align-items:center;}
+.band-k {font-size:11.5px;color:#7FDBFF;font-weight:700;letter-spacing:.08em;text-transform:uppercase;}
+.band-t {font-size:26px;line-height:1.2;color:white;font-weight:700;margin:4px 0;}
+.band-meta {font-size:12px;color:#d8e9f4;}
+.st-key-titleband [role="radiogroup"] {gap:0!important;justify-content:flex-end;}
+.st-key-titleband [role="radiogroup"] label {background:#163b5d!important;color:white!important;border:1px solid #53718b;padding:8px 13px!important;border-radius:2px;}
+.st-key-titleband [role="radiogroup"] label p {color:white;font-weight:600;}
+.st-key-titleband [role="radiogroup"] label:has(input:checked) {background:#0071bc!important;border-color:#009fda;}
+.st-key-titleband [role="radiogroup"] label>div:first-child,.st-key-mainnav [role="radiogroup"] label>div:first-child,.st-key-sectionnav [role="radiogroup"] label>div:first-child,.st-key-questionnav [role="radiogroup"] label>div:first-child {opacity:0!important;position:absolute!important;width:1px!important;height:1px!important;overflow:hidden!important;}
+.st-key-mainnav {border-bottom:1px solid #e1e6ec;}
+.st-key-mainnav [role="radiogroup"] {gap:0!important;}
+.st-key-mainnav [role="radiogroup"] label {padding:10px 13px 9px!important;margin:0!important;border-bottom:3px solid transparent;border-radius:0!important;}
+.st-key-mainnav [role="radiogroup"] label p {font-size:13.5px;color:#4c5a68;font-weight:600;}
+.st-key-mainnav [role="radiogroup"] label:has(input:checked) {border-color:#009fda;}
+.st-key-mainnav [role="radiogroup"] label:has(input:checked) p {color:#002244;}
+.st-key-sectionnav button[kind=primary],.st-key-questionnav button[kind=primary]{background:#002244;border-color:#002244;color:white;}
+.st-key-sectionnav button {min-height:54px;font-size:12px;}
+.st-key-questionnav button {font-size:12px;}
+.st-key-sectionnav {background:#f5f7fa;padding:12px;border:1px solid #e1e6ec;border-radius:4px;}
+.st-key-sectionnav [role="radiogroup"],.st-key-questionnav [role="radiogroup"] {gap:5px!important;}
+.st-key-sectionnav [role="radiogroup"] label,.st-key-questionnav [role="radiogroup"] label {border:1px solid #d5dfe8;background:white;padding:6px 9px!important;border-radius:3px;margin:0!important;}
+.st-key-sectionnav [role="radiogroup"] label p,.st-key-questionnav [role="radiogroup"] label p {font-size:12px;font-weight:600;}
+.st-key-sectionnav [role="radiogroup"] label:has(input:checked),.st-key-questionnav [role="radiogroup"] label:has(input:checked) {background:#002244;border-color:#002244;}
+.st-key-sectionnav [role="radiogroup"] label:has(input:checked) p,.st-key-questionnav [role="radiogroup"] label:has(input:checked) p {color:white;}
+[role="radiogroup"] label:focus-within {outline:2px solid #009fda;outline-offset:2px;}
+[data-testid="stMetric"] {background:#f0f7fb;border:0;border-radius:4px;padding:15px;min-height:100px;}
+[data-testid="stMetricValue"] {color:#002244;font-weight:700;font-size:30px;}
+[data-testid="stMetricLabel"] {color:#4c5a68;font-weight:600;}
+.section-kicker {font-size:11.5px;font-weight:700;letter-spacing:.08em;color:#0071bc;text-transform:uppercase;margin-bottom:3px;}
+.hero {margin:5px 0 15px;}
+.hero h2 {font-size:22px;margin:0 0 5px;}
+.hero p {color:#4c5a68;margin:0;line-height:1.55;font-size:14px;max-width:none;}
+.decision-card {border:0;border-radius:4px;padding:18px;min-height:150px;background:var(--wash);}
+.decision-card .k {font-size:12px;color:#4c5a68;font-weight:700;}
+.decision-card .v {font-weight:700;color:#002244;font-size:25px;line-height:1.2;margin:9px 0;}
+.decision-card .d {font-size:13px;color:#4c5a68;line-height:1.5;}
+.area-row {border-bottom:1px solid #e1e6ec;padding:12px 0;display:flex;justify-content:space-between;gap:12px;align-items:center;}
+.area-row span:first-child {font-weight:600;color:#002244;font-size:13px;}
+.area-row span:last-child {font-size:12px;font-weight:700;white-space:nowrap;}
+.question-head {border-left:3px solid #009fda;padding:5px 0 5px 13px;margin:4px 0 8px;}
+.question-head h3 {font-size:18px;line-height:1.45;margin:4px 0;color:#002244;}
+[data-testid="stExpander"], [data-testid="stVerticalBlockBorderWrapper"] {border-color:#e1e6ec;border-radius:4px;}
+[data-testid="stButton"] button,[data-testid="stDownloadButton"] button {border-radius:3px;font-weight:600;}
+@media(max-width:640px){.block-container{padding-left:1rem;padding-right:1rem}.decision-card{min-height:0}.area-row{flex-wrap:wrap}.band-t{font-size:21px}}
 </style>''',unsafe_allow_html=True)
 
 if 'assessment' not in st.session_state: st.session_state.assessment=A.empty()
@@ -42,11 +72,36 @@ if 'generation' not in st.session_state: st.session_state.generation=0
 D=st.session_state.assessment
 P=D['profile']; DEC=D['decision']; DIAG=D['diagnostic']
 
+# Navigation keys persist independently of Streamlit widget cleanup.
+POLICY_PAGES=['Overview','Priority actions','Evidence & rationale']
+ANALYST_PAGES=['1 · Profile','2 · Questionnaire','3 · Evidence review','4 · Consolidate','5 · Decision & actions','6 · Diagnostic scores','7 · Export']
+SHORT=['Context','Ownership','Tax reforms','Absorption','Planning','Strategies','Timing','Management','Data & analysis','Legal','Stakeholders','M&E']
+
+def nav(name, options, label, fmt=None):
+ state='nav_'+name; widget='navwidget_'+name
+ if st.session_state.get(state) not in options: st.session_state[state]=options[0]
+ if st.session_state.get(widget) not in options: st.session_state[widget]=st.session_state[state]
+ def changed(): st.session_state[state]=st.session_state[widget]
+ return st.radio(label,options,format_func=fmt or str,horizontal=True,label_visibility='collapsed',key=widget,on_change=changed)
+
+def jump(name,value):
+ st.session_state['nav_'+name]=value
+ st.session_state['navwidget_'+name]=value
+
+def step_question(group,section_id,question_id):
+ jump('section_'+group,section_id)
+ jump('question_'+group,question_id)
+
+def choose_section(group, section_id):
+ # The section radio callback runs before the next script render.
+ jump('section_'+group,section_id)
+ jump('question_'+group,A.SECTIONS[section_id-1]['questions'][0]['id'])
+
 def replace(data):
  st.session_state.assessment=data
  st.session_state.generation+=1
  for k in list(st.session_state):
-  if k.startswith('field_') or k.startswith('table_'): del st.session_state[k]
+  if k.startswith(('field_','table_','navwidget_','nav_')): del st.session_state[k]
  st.rerun()
 
 def field(record, key, label, options=None, kind='text', prefix='', default='', **kwargs):
@@ -59,6 +114,7 @@ def field(record, key, label, options=None, kind='text', prefix='', default='', 
   if record.get(key,default)!=v:
    record[key]=v
    if prefix!='diag' and not prefix.startswith('diag_'): A.invalidate(D)
+ if options is not None and kind=='radio': return st.radio(label,options,key=widget,on_change=change,horizontal=True,**kwargs)
  if options is not None: return st.selectbox(label,options,key=widget,on_change=change,**kwargs)
  if kind=='area': return st.text_area(label,key=widget,on_change=change,**kwargs)
  if kind=='toggle': return st.toggle(label,key=widget,on_change=change,**kwargs)
@@ -69,7 +125,7 @@ def hero(k,title,desc):
  st.markdown(f'<div class="hero"><div class="section-kicker">{escape(k)}</div><h2>{escape(title)}</h2><p>{escape(desc)}</p></div>',unsafe_allow_html=True)
 
 def card(label,value,description,accent=NAVY):
- st.markdown(f'<div class="decision-card" style="--accent:{accent}"><div class="k">{escape(label)}</div><div class="v">{escape(value)}</div><div class="d">{escape(description)}</div></div>',unsafe_allow_html=True)
+ st.markdown(f'<div class="decision-card" style="--accent:{accent};--wash:{ {AMBER:"#fdf5e6",GREEN:"#e5f5f3",RED:"#fbe9e9"}.get(accent,"#eaf6fc")}"><div class="k">{escape(label)}</div><div class="v">{escape(value)}</div><div class="d">{escape(description)}</div></div>',unsafe_allow_html=True)
 
 def area_row(name,status):
  st.markdown(f'<div class="area-row"><span>{escape(name)}</span><span style="color:{COLORS.get(status,GREY)}">● {escape(status)}</span></div>',unsafe_allow_html=True)
@@ -118,7 +174,7 @@ def exports():
  with pd.ExcelWriter(out,engine='openpyxl') as writer:
   for name,df in sheets.items():
    df=df.apply(lambda c:c.map(safe_cell)); df.to_excel(writer,sheet_name=name,index=False); ws=writer.sheets[name]; ws.freeze_panes='A2'; ws.auto_filter.ref=ws.dimensions
-   for c in ws[1]: c.fill=PatternFill('solid',fgColor='123353'); c.font=Font(color='FFFFFF',bold=True); c.alignment=Alignment(wrap_text=True)
+   for c in ws[1]: c.fill=PatternFill('solid',fgColor='002244'); c.font=Font(color='FFFFFF',bold=True); c.alignment=Alignment(wrap_text=True)
    for j,col in enumerate(df.columns,1): ws.column_dimensions[get_column_letter(j)].width=min(65,max(16,len(str(col))+3, min(65,max([len(str(v)) for v in df[col]]+[0]))))
    for row in ws.iter_rows(min_row=2):
     for cell in row: cell.alignment=Alignment(vertical='top',wrap_text=True)
@@ -145,20 +201,22 @@ with st.sidebar:
   if st.button('Start blank assessment',disabled=not confirm,use_container_width=True): replace(A.empty())
  st.divider(); st.caption('Session-based workspace. No database. Use only approved hosting and authorized data.')
 
-st.title('Medium-Term Revenue Strategy')
-st.caption('Country readiness assessment  /  Decision-support workspace')
-view=st.radio('Workspace',['Policy View','Analyst View'],horizontal=True,label_visibility='collapsed',key='view')
+with st.container(key='titleband'):
+ l,r=st.columns([2.15,1])
+ with l:
+  st.markdown(f'<div class="band-k">Medium-Term Revenue Strategy</div><div class="band-t">MTRS Readiness Dashboard</div><div class="band-meta">{escape(P.get("country") or "New country assessment")} · {escape(A.decision_status(D))}</div>',unsafe_allow_html=True)
+ with r: view=nav('view',['Policy View','Analyst View'],'Workspace')
 
 if view=='Policy View':
- tab=st.radio('Policy navigation',['Overview','Priority actions','Evidence & rationale'],horizontal=True,label_visibility='collapsed',key='policy_page')
+ with st.container(key='mainnav'): tab=nav('policy_page',POLICY_PAGES,'Policy navigation')
  c=A.counts(D)
  if tab=='Overview':
-  hero('Policy view / overview','How and when should the country start?','An executive summary of the assessor’s evidence-based judgment. Approach and timing are independent decisions, not the output of a score.')
+  hero('MTRS READINESS & TIMING','How and when should the country start?','An executive summary of the assessor’s evidence-based judgment. Approach and timing are independent decisions, not the output of a score.')
   st.caption(f"{P.get('country') or 'Country not specified'}  ·  {P.get('date') or 'Date not set'}  ·  {A.decision_status(D)}")
   if P.get('demo'): st.warning('Illustrative fictional country — not a real country assessment.')
   a,b=st.columns(2)
   with a: card('Recommended approach',DEC.get('approach',A.APPROACH[0]),A.APPROACH_DESC.get(DEC.get('approach'),'Complete the evidence review and record professional judgment.'),COLORS.get(DEC.get('approach'),GREY))
-  with b: card('Recommended timing',DEC.get('timing',A.TIMING[0]),A.TIMING_DESC.get(DEC.get('timing'),'Timing depends on country-specific constraints and the launch conditions.'),BLUE)
+  with b: card('Recommended timing',DEC.get('timing',A.TIMING[0]),A.TIMING_DESC.get(DEC.get('timing'),'Timing depends on country-specific constraints and the launch conditions.'),{A.TIMING[1]:GREEN,A.TIMING[2]:AMBER,A.TIMING[3]:RED}.get(DEC.get('timing'),BLUE))
   st.write(''); ms=st.columns(4)
   for col,label,val in zip(ms,['Country responses','Assessor reviewed','Evidence gaps flagged','Decision areas assessed'],[f"{c['submitted']}/36",f"{c['reviewed']}/36",str(c['unresolved']),f"{c['areas']}/8"]): col.metric(label,val)
   l,r=st.columns([1.2,1])
@@ -171,9 +229,12 @@ if view=='Policy View':
    constraints=[(n,D['areas'].get(k,{})) for k,n,_ in A.AREAS if D['areas'].get(k,{}).get('status') in ['Launch constraint','Manageable gap']]
    if not constraints: st.caption('No constraints recorded yet; this does not mean no constraints exist.')
    for n,x in constraints: st.markdown('**'+n+'**'); display_text(x.get('gaps'))
-  st.caption('Use Analyst View to complete or revise the assessment.')
+  st.subheader('Priority actions'); st.caption('Actions before launch and during implementation')
+  if D['registers']['actions']: st.dataframe(pd.DataFrame(D['registers']['actions'],columns=A.REGISTERS['actions']),hide_index=True,use_container_width=True)
+  else: st.caption('No actions recorded yet.')
+  st.button('Open assessment workspace →',on_click=jump,args=('view','Analyst View'),type='primary')
  elif tab=='Priority actions':
-  hero('Policy view / action roadmap','What needs to happen next?','Separate actions needed before launch, during implementation and before reassessment. Each action should have a responsible institution and milestone.')
+  hero('REFORM PRIORITIES & SEQUENCING','What needs to happen next?','Separate actions needed before launch, during implementation and before reassessment. Each action should have a responsible institution and milestone.')
   for phase in ['Before launch','During implementation','Before reassessment']:
    st.subheader(phase); rows=[x for x in D['registers']['actions'] if x.get('Sequence')==phase]
    if rows: st.dataframe(pd.DataFrame(rows).drop(columns=['Sequence'],errors='ignore'),hide_index=True,use_container_width=True)
@@ -182,7 +243,7 @@ if view=='Policy View':
   if other: st.subheader('Sequence not assigned'); st.dataframe(pd.DataFrame(other),hide_index=True,use_container_width=True)
   st.subheader('Indicative milestones'); display_text(DEC.get('milestones'))
  else:
-  hero('Policy view / evidence','Why this recommendation?','Review the consolidated evidence, open questions, and the quality checks supporting the decision.')
+  hero('EVIDENCE & POLICY RATIONALE','Why this recommendation?','Review the consolidated evidence, open questions, and the quality checks supporting the decision.')
   st.subheader('Evidence review coverage by decision area')
   st.caption('Question counts measure review progress, not substantive readiness.')
   coverage=[]
@@ -206,7 +267,7 @@ if view=='Policy View':
   for x in A.issues(D): st.write('• '+x)
   if not A.issues(D): st.success('All required fields completed. Professional review remains essential.')
 else:
- page=st.radio('Analyst navigation',['1 · Profile','2 · Questionnaire','3 · Evidence review','4 · Consolidate','5 · Decision & actions','6 · Diagnostic scores','7 · Export'],horizontal=True,label_visibility='collapsed',key='analyst_page')
+ with st.container(key='mainnav'): page=nav('analyst_page',ANALYST_PAGES,'Analyst navigation')
  if page.startswith('1'):
   hero('Analyst view / setup','Country profile','Identify the assessment team, respondent and assessment date. Begin with a blank assessment or load a fictional example from the sidebar.')
   x,y=st.columns(2)
@@ -216,16 +277,36 @@ else:
   st.markdown('**Government respondent → Specialist assessor → Consolidated findings → Approach + timing → Action plan**')
   st.write('The official questionnaire is descriptive and evidence-seeking. The specialist reviews and confirms the evidence, consolidates eight decision areas, then records an approach and timing. The optional numeric diagnostic preserves the earlier prototype for analytical exploration only.')
   st.caption('Source: supplied questionnaire (2026-10-22), assessment slide deck and numeric prototype. The English interface preserves source terminology.')
+  st.button('Start questionnaire →',type='primary',on_click=jump,args=('analyst_page',ANALYST_PAGES[1]))
  elif page.startswith('2') or page.startswith('3'):
   review=page.startswith('3'); group='review' if review else 'client'
   hero('Analyst view / '+('steps 1–2' if review else 'country questionnaire'),'Evidence review and working table' if review else 'Government questionnaire','Confirm the underlying condition against evidence. Insufficient information is not No or Partial.' if review else 'Provide concise factual information, the responsible institution and supporting evidence. For descriptive questions, use Descriptive response.')
-  section=st.selectbox('Questionnaire section',A.SECTIONS,format_func=lambda s:f"{s['id']:02d}  {s['name']}",key='section_'+group)
-  c=A.counts(D); st.progress((c['reviewed'] if review else c['submitted'])/36,text=f"{c['reviewed'] if review else c['submitted']} / 36 {'reviewed' if review else 'submitted'}")
-  for q in section['questions']:
-   i=q['id']; item=D[group].setdefault(i,{})
-   status=item.get('status',A.REVIEW[0] if review else A.CLIENT[0]);
-   with st.expander(f'{i}  ·  {status}',expanded=True):
-    st.markdown('**'+q['text']+'**')
+  def completed(qid):
+   item=D[group].get(qid,{})
+   return item.get('status',A.REVIEW[0] if review else A.CLIENT[0])!=(A.REVIEW[0] if review else A.CLIENT[0]) or (not review and bool(item.get('explanation','').strip()))
+  c=A.counts(D); done=c['reviewed'] if review else c['submitted']
+  st.progress(done/36,text=f"{done} of 36 questions {'reviewed' if review else 'answered'} · {done/36:.0%} complete")
+  section_id=st.session_state.get('nav_section_'+group,1)
+  with st.container(key='sectionnav'):
+   st.caption('ASSESSMENT SECTIONS · 12 topics · Select any section to jump directly')
+   for offset in (0,6):
+    tabs=st.columns(6,gap='small')
+    for j,col in enumerate(tabs):
+     si=offset+j+1; qs=A.SECTIONS[si-1]['questions']; n=sum(completed(q['id']) for q in qs)
+     col.button(f"{si:02d} {SHORT[si-1]} · {n}/{len(qs)}",key=f'section_btn_{group}_{si}',type='primary' if si==section_id else 'secondary',on_click=choose_section,args=(group,si),use_container_width=True)
+  section=A.SECTIONS[section_id-1]; ids=[q['id'] for q in section['questions']]
+  st.markdown(f"### {section_id:02d} · {section['name']}")
+  i=st.session_state.get('nav_question_'+group,ids[0]); i=i if i in ids else ids[0]
+  with st.container(key='questionnav'):
+   cols=st.columns([1]*len(ids)+[max(1,6-len(ids))],gap='small')
+   for qi,col in zip(ids,cols): col.button(qi+(' ✓' if completed(qi) else ''),key=f'qbtn_{group}_{qi}',type='primary' if qi==i else 'secondary',on_click=step_question,args=(group,section_id,qi),use_container_width=True)
+  item=D[group].setdefault(i,{})
+  ordered=[(sec['id'],q['id']) for sec in A.SECTIONS for q in sec['questions']]
+  pos=ordered.index((section_id,i))
+  main,guide=st.columns([2,1],gap='medium')
+  with main:
+   with st.container(border=True):
+    st.markdown(f'<div class="question-head"><div class="section-kicker">{i} · QUESTION {pos+1} OF 36</div><h3>{escape(A.QUESTIONS[i])}</h3></div>',unsafe_allow_html=True)
     if review:
      client=D['client'].get(i,{})
      st.caption('Country response: '+client.get('status',A.CLIENT[0])); display_text(client.get('explanation'))
@@ -233,11 +314,11 @@ else:
      if i in ['Q3.1','Q6.1','Q8.1']:
       reg={'Q3.1':'reforms','Q6.1':'strategies','Q8.1':'capacity'}[i]; st.dataframe(pd.DataFrame(D['registers'][reg],columns=A.REGISTERS[reg]),hide_index=True,use_container_width=True)
      field(item,'condition','Underlying condition being evaluated',prefix=group+i,help='Especially important for descriptive or negatively framed questions.')
-     field(item,'status','Confirmed response',A.REVIEW,prefix=group+i)
+     field(item,'status','Confirmed response',A.REVIEW,prefix=group+i,kind='radio')
      field(item,'rationale','Rationale and gaps',kind='area',prefix=group+i,height=90)
      field(item,'followup','Follow-up action / evidence request',kind='area',prefix=group+i,height=75)
     else:
-     field(item,'status','Country response',A.CLIENT,prefix=group+i)
+     field(item,'status','Country response',A.CLIENT,prefix=group+i,kind='radio')
      field(item,'explanation','Explanation / factual information',kind='area',prefix=group+i,height=100)
      x,y=st.columns(2)
      with x: field(item,'institution','Responsible institution',prefix=group+i)
@@ -245,12 +326,31 @@ else:
      if i=='Q3.1': table_editor('reforms','Major reform history','Distinguish adoption, implementation, sustainability and results.')
      if i=='Q6.1': table_editor('strategies','Existing reform initiatives','Capture ownership, scope and actual implementation.')
      if i=='Q8.1': table_editor('capacity','Capacity inventory','Use adequate / limited / unknown and record whether capacity is internal or external.')
+   st.caption('Answers are retained in this session when navigating. Save register tables explicitly; download JSON to resume in a later session.')
+   prev,space,nxt=st.columns([1,2,1])
+   if pos>0: prev.button('← Previous',on_click=step_question,args=(group,*ordered[pos-1]),use_container_width=True)
+   else: prev.button('← Profile' if not review else '← Questionnaire',on_click=jump,args=('analyst_page',ANALYST_PAGES[0 if not review else 1]),use_container_width=True)
+   space.caption(f"Section {section_id} of 12 · Question {pos+1} of 36")
+   if pos<len(ordered)-1: nxt.button('Next question →',on_click=step_question,args=(group,*ordered[pos+1]),type='primary',use_container_width=True)
+   else: nxt.button('Continue to '+('findings' if review else 'review')+' →',on_click=jump,args=('analyst_page',ANALYST_PAGES[3 if review else 2]),type='primary',use_container_width=True)
+  with guide:
+   with st.container(border=True):
+    st.markdown('#### How to answer')
+    st.write('Confirm the substance of the condition against evidence.' if review else 'Use concise factual responses and evidence where available.')
+    for tip in (['Confirm documentary evidence and actual implementation.','Explain the rationale for the category.','Record follow-up where information is insufficient.'] if review else ['For open-ended questions, select Descriptive response.','Identify the responsible institution.','Provide supporting document references.','Not available is distinct from No.']): st.caption('• '+tip)
+   with st.container(border=True):
+    st.markdown('#### In this section')
+    for qi in ids: st.write(f"**{qi}** — "+('Current' if qi==i else 'Completed' if completed(qi) else 'Open'))
+    st.caption('Progress indicates responses entered, not readiness.')
   if review:
    with st.expander('Full working table'):
     st.dataframe(pd.DataFrame([{'Question':q,'Client response':D['client'].get(q,{}).get('status',A.CLIENT[0]),'Client evidence':D['client'].get(q,{}).get('reference',''),'Confirmed response':D['review'].get(q,{}).get('status',A.REVIEW[0]),'Rationale':D['review'].get(q,{}).get('rationale',''),'Follow-up':D['review'].get(q,{}).get('followup','')} for q in A.QUESTIONS]),hide_index=True,use_container_width=True)
  elif page.startswith('4'):
   hero('Analyst view / step 3','Consolidate eight decision areas','Weigh the significance of each finding. A missing political mandate can matter more than multiple technical gaps. Do not count Yes, Partial and No to assign readiness.')
-  area=st.selectbox('Decision area',A.AREAS,format_func=lambda x:x[1],key='area_choice'); k,n,sections=area; x=D['areas'].setdefault(k,{})
+  with st.container(key='sectionnav'):
+   area_key=nav('area',[a[0] for a in A.AREAS],'Decision area',lambda k:dict(zip([a[0] for a in A.AREAS],['Context','Ownership','Experience','Strategies','Capacity','Data','Legal','Stakeholders']))[k])
+  k,n,sections=next(a for a in A.AREAS if a[0]==area_key); x=D['areas'].setdefault(k,{})
+  st.subheader(n)
   ids=A.area_ids(sections); st.caption('Related questionnaire references: '+', '.join(ids))
   with st.expander('Review related evidence',expanded=True):
    st.dataframe(pd.DataFrame([{'Question':q,'Confirmed response':D['review'].get(q,{}).get('status',A.REVIEW[0]),'Rationale':D['review'].get(q,{}).get('rationale',''),'Follow-up':D['review'].get(q,{}).get('followup','')} for q in ids]),hide_index=True,use_container_width=True)
@@ -260,6 +360,11 @@ else:
    field(x,'strengths','Main strengths',kind='area',prefix='area_'+k,height=100); field(x,'foundation','Existing processes / foundations',kind='area',prefix='area_'+k,height=100); field(x,'phase','Address before launch or during implementation?',kind='area',prefix='area_'+k,height=100)
   with r:
    field(x,'gaps','Key gaps / constraints',kind='area',prefix='area_'+k,height=100); field(x,'implications','Implications and priority actions',kind='area',prefix='area_'+k,height=100); field(x,'support','External support / capacity development',kind='area',prefix='area_'+k,height=100)
+  area_pos=[a[0] for a in A.AREAS].index(k)
+  prev,nxt=st.columns(2)
+  if area_pos>0: prev.button('← Previous area',on_click=jump,args=('area',A.AREAS[area_pos-1][0]))
+  if area_pos<7: nxt.button('Next area →',type='primary',on_click=jump,args=('area',A.AREAS[area_pos+1][0]))
+  else: nxt.button('Continue to decision →',type='primary',on_click=jump,args=('analyst_page',ANALYST_PAGES[4]))
  elif page.startswith('5'):
   hero('Analyst view / steps 4–6','Approach, timing and final decision','Record the assessor’s professional judgment. The two recommendations can differ, and critical constraints can outweigh favorable findings.')
   l,r=st.columns(2)
@@ -317,7 +422,7 @@ else:
    st.dataframe(pd.DataFrame(rows),hide_index=True,use_container_width=True)
    if len(available)==len(F.DIMENSIONS):
     names=[d['id'] for d in F.DIMENSIONS]; values=[dx['dimensions'][n]['score'] for n in names]
-    radar=go.Figure(go.Scatterpolar(r=values+values[:1],theta=names+names[:1],fill='toself',line_color=BLUE,fillcolor='rgba(23,103,138,.15)'))
+    radar=go.Figure(go.Scatterpolar(r=values+values[:1],theta=names+names[:1],fill='toself',line_color=BLUE,fillcolor='rgba(0,159,218,.15)'))
     radar.update_layout(height=390,margin=dict(l=30,r=30,t=20,b=20),polar=dict(radialaxis=dict(range=[0,100])),showlegend=False)
     st.subheader('Readiness profile'); st.plotly_chart(radar,use_container_width=True)
     st.caption(' · '.join(f"{d['id']} = {d['name']}" for d in F.DIMENSIONS))
