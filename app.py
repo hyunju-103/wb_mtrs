@@ -6,11 +6,12 @@ import streamlit.components.v1 as components
 from backend import handle
 st.set_page_config(page_title='MTRS Readiness | Country Assessment',page_icon='📊',layout='wide',initial_sidebar_state='collapsed')
 st.markdown('''<style>
-.block-container,[data-testid="stMainBlockContainer"]{max-width:none!important;width:100%!important;padding:2.6rem 0 0!important;}
-[data-testid="stMain"],[data-testid="stAppViewContainer"]{overflow:hidden!important;}
-[data-testid="stHeader"]{height:2.6rem;background:white;}
+/* Remove the host chrome, not the document scroll container. */
+[data-testid="stHeader"], [data-testid="stToolbar"], [data-testid="stDecoration"], [data-testid="stStatusWidget"], #MainMenu, footer, [data-testid="stAppDeployButton"] {display:none!important;}
+.block-container,[data-testid="stMainBlockContainer"]{max-width:none!important;width:100%!important;padding:0!important;}
+[data-testid="stMain"]{overflow-y:auto!important;overflow-x:hidden!important;min-height:0!important;}
 [data-testid="stVerticalBlock"]{gap:0!important;}
-iframe[title$=".mtrs_dashboard"],iframe[title="mtrs_dashboard"]{height:calc(100dvh - 2.6rem)!important;width:100%!important;display:block;border:0!important;}
+[data-testid="stCustomComponentV1"] iframe, iframe[title$=".mtrs_dashboard"], iframe[title="mtrs_dashboard"]{width:100%!important;display:block;border:0!important;}
 </style>''',unsafe_allow_html=True)
 component=components.declare_component('mtrs_dashboard',path=str(Path(__file__).with_name('frontend')))
 for k,v in [('reply',{}),('last_request',None),('approved',None)]:

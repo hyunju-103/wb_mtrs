@@ -15,7 +15,7 @@ python -m streamlit run app.py
 
 1. Create an authorized repository and upload the contents of this directory (including the hidden `.streamlit` folder). Keep `app.py`, `assessment.py`, `mtrs_framework.py`, `questionnaire.json`, and `requirements.txt` at the repository root. **Include `frontend/index.html` and `backend.py`**, which are required by the shared HTML interface.
 2. In Streamlit Community Cloud, create an app from your GitHub repository. Set branch to `main`, main file path to `app.py`, and select Python 3.11 or 3.12 if offered.
-3. Deploy. Use **Load example** in the top toolbar to explore the fictional case, or **New assessment** to start blank.
+3. Deploy. Use **Load example** in the Home page’s Current Assessment panel to explore the fictional case, or **New assessment** to start blank.
 4. Confirm institutional authorization and application access controls before any deployment. The supplied source documents were labeled Official Use Only. This package does not include the original DOCX/PPTX, but it includes the source questionnaire text and original numeric framework. Do not publish the repository or app publicly or enter non-public country information without approval. A private repo alone does not establish approved hosting or suitable app access controls.
 
 ## Workflow
@@ -56,3 +56,7 @@ The assessment engine and source syntax were checked in the build environment. S
 - Home is the default page in both the standalone preview and Streamlit. It displays country response, evidence review and area completion separately, a four-stage workflow including the six assessor steps, and the distinct approach and timing outputs. Resume assessment jumps to the first outstanding workflow item (not a readiness score).
 - Main navigation: Home, Country Questionnaire, Assessor Review, Assessment Report. Report downloads and import are under Assessment Report → Download & import. Main labels are 17 px, secondary labels 15 px, questionnaire section labels 15 px. All existing workflows, data schema and backend actions are retained.
 - Standalone preview starts with fictional data; deployed app starts blank. The Home design and navigation are shared.
+
+## v6 layout and scrolling
+
+The masthead contains only the title and subtitle. New assessment and Load example are in Home; JSON save/import and Excel export are in Assessment Report → Download & import. The host header/toolbar is hidden where Streamlit permits; platform-managed overlays may vary. The iframe reports its content height using ResizeObserver instead of a fixed viewport height. Streamlit owns vertical scrolling. Standalone HTML uses native document scrolling. Update both `app.py` and `frontend/index.html` together.
